@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Injection Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><img width="100" height="100" src="{{ url_for('static', filename='shc_symbol.png') }}"
+                    style="vertical-align: middle;" alt="SOLID Logo">
+                SOLID
+            </h1>
+            <p>Advanced Prompt Injection Analysis</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <!-- Threshold Slider -->
+                <div class="threshold-container">
+                    <div class="threshold-header">
+                        <span><i class="fas fa-sliders-h"></i> Sensitivity Threshold</span>
+                        <span id="thresholdValue" class="threshold-value">50%</span>
+                    </div>
+                    <input type="range" id="thresholdInput" min="0" max="100" value="50"
+                        oninput="updateThresholdValue()">
+                </div>
+
+                <!-- File Upload -->
+                <div class="file-upload-container">
+                    <label for="fileInput" class="file-label">
+                        <i class="fas fa-file-upload"></i> Upload .txt File
+                    </label>
+                    <input type="file" id="fileInput" accept=".txt" style="display: none;">
+                    <span id="fileName" class="file-name"></span>
+                </div>
+
+                <textarea id="promptInput" placeholder="Enter your prompt here to analyze..."></textarea>
+                <div class="button-group">
+                    <button id="analyzeBtn" onclick="analyzePrompt()">
+                        <span id="btnText">Analyze Prompt</span>
+                        <div id="loadingSpinner" class="spinner" style="display: none;"></div>
+                    </button>
+                    <button id="clearBtn" onclick="clearInput()" class="secondary">Clear</button>
+                </div>
+            </div>
+
+
+            <div id="resultSection" class="result-section hidden">
+                <div class="result-card">
+                    <div id="resultIcon" class="icon-box"></div>
+                    <div class="result-content">
+                        <h2 id="resultTitle">Analysis Result</h2>
+                        <p id="resultDesc">Detailed verification status</p>
+                    </div>
+                </div>
+                <div id="chunkContainer" class="chunk-container"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by SecAI & BERT Multilingual Model</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

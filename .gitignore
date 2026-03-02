@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model and training artifacts
+SOLID/*.pkl
+SOLID/*.joblib
+
+# Local runtime/cache files
+*.log
+.DS_Store
